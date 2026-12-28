@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Rukki_ot Alte Lab</title>
+<meta name="claude:search" content="Website layout for a clothing alteration service in Qatar. Browse photos of recent alterations, browse alteration services and prepare a fitting request. Tailor workshop look with a measuring tape.">
+<meta name="description" content="Rukki_ot Alte Lab: clothing alterations in Qatar.">
+<style>
+@font-face{font-family:Bric;font-weight:700;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atk;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atk;font-weight:700;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-display:swap}
+/* layout: left-aligned workshop bench, tape-measure dividers, pattern-paper grid */
+:root{--paper:#f4f6f5;--ink:#16223f;--chalk:#2a55c9;--tape:#f4c52f;--pin:#c93b27;--line:#16223f22;--pad:max(20px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.02rem/1.6 Atk,system-ui,sans-serif}
+h1,h2,h3{font-family:Bric,system-ui,sans-serif;line-height:1.02;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(3rem,6.5vw,5rem)}h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1.5rem}h3{font-size:1.3rem;margin-bottom:.5rem}
+a{color:inherit}:focus-visible{outline:3px solid var(--chalk);outline-offset:3px}[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.btn{display:inline-block;font:700 1rem Atk,system-ui,sans-serif;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:.65rem 1.2rem;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:var(--ink)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;gap:1.5rem;align-items:center;padding-block:.6rem}
+nav b{font:700 1.2rem Bric,sans-serif;margin-right:auto}
+nav a:not(.btn){text-decoration:none}
+.grid-paper{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero>*,.two>*{min-width:0}
+.hero p{max-width:30rem;font-size:1.15rem}
+.row{display:flex;gap:.7rem;flex-wrap:wrap}
+.compare{position:relative;aspect-ratio:3/4;width:100%;max-width:400px;margin:0 auto;background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--tape);overflow:hidden;--p:50%}
+.compare svg{position:absolute;inset:0;width:100%;height:100%}
+.compare .after{clip-path:inset(0 0 0 var(--p));background:#fff}
+.compare .seam{position:absolute;top:0;bottom:0;left:var(--p);border-left:2px dashed var(--pin)}
+.compare span{position:absolute;bottom:10px;font-weight:700;background:var(--paper);padding:0 .5rem}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare:focus-within{outline:3px solid var(--chalk)}
+.hint{text-align:center;font-size:.9rem;margin-top:1.2rem}
+.tape{height:46px;background-color:var(--tape);border-block:2px solid var(--ink);overflow:hidden;display:flex;white-space:nowrap;font:700 .75rem/1 Atk,sans-serif}
+.tape i{flex:0 0 60px;font-style:normal;padding:24px 0 0 3px;border-left:2px solid var(--ink);background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 6px) 0 0/100% 10px no-repeat}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 4rem}
+.jobs ul{list-style:none;margin:0 0 2.5rem;padding:0}
+.jobs li{padding:.55rem 0;border-bottom:2px dotted #16223f55}
+.steps{background:var(--ink);color:var(--paper)}
+.steps ol{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px dashed var(--tape);padding-top:1rem}
+.steps li::before{content:counter(s);display:block;font:700 2.6rem/1 Bric,sans-serif;color:var(--tape)}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.hero-img{margin:0;max-width:400px;margin-inline:auto;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--tape);background:#fff}
+.hero-img img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;display:block}
+figcaption{font-size:.9rem;padding:.5rem .7rem;border-top:2px solid var(--ink);background:var(--paper)}
+.work{align-items:start}.work figure{margin:0;border:2px solid var(--ink);background:#fff}
+.work img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;display:block}
+.slot{aspect-ratio:4/5;border:2px dashed var(--chalk);color:var(--chalk);display:grid;place-content:center;text-align:center;padding:1rem;background:#fff}
+.two{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.ticket{background:#fff;border:2px solid var(--ink);padding:1.5rem;display:grid;gap:1rem;box-shadow:10px 10px 0 var(--chalk)}
+label{display:grid;gap:.25rem;font-weight:700}
+input:not([type=range]),select,textarea{width:100%;font:1rem Atk,sans-serif;padding:.65rem;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--paper);padding:1rem}
+.sel{user-select:all;font-weight:700}
+footer{border-top:2px solid var(--ink);padding:2rem 0}
+@media(max-width:800px){.hero,.two,.jobs{grid-template-columns:1fr}.steps ol{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><b>Rukki_ot Alte Lab</b><a href="#services">Services</a><a href="#how">How it works</a><a href="#work">Recent work</a><a class="btn" href="#book">Book a fitting</a></div></nav>
+<main>
+<div class="grid-paper"><section class="wrap hero">
+<div><h1>Your clothes, fitted to you</h1>
+<p>Rukki_ot Alte Lab takes in, lets out, shortens and repairs clothing in Qatar, with a designer's eye for how it should fall.</p>
+<div class="row"><a class="btn" href="#book">Book a fitting</a><a class="btn line" href="#services">See what we alter</a></div></div>
+<div><figure class="hero-img"><img src="img/1744.webp" width="750" height="1000" alt="Blue beaded lace gown with long sleeves, fitted on a dress form"><figcaption>Beaded lace gown, fitted on the form</figcaption></figure></div>
+</section></div>
+<div class="tape" aria-hidden="true"></div>
+<section class="wrap" id="services"><h2>What we alter</h2><div class="jobs">
+<div><h3>Dresses and gowns</h3><ul><li>Shorten or lengthen hems</li><li>Take in or let out bodice and waist</li><li>Adjust straps and necklines</li></ul></div>
+<div><h3>Trousers and skirts</h3><ul><li>Hemming</li><li>Waist and hip adjustments</li><li>Tapering legs</li></ul></div>
+<div><h3>Shirts, tops and jackets</h3><ul><li>Shorten sleeves</li><li>Slim the sides</li><li>Replace buttons</li></ul></div>
+<div><h3>Repairs</h3><ul><li>Replace zips</li><li>Mend seams and tears</li><li>Fix loose beads and embellishment</li></ul></div>
+</div></section>
+<section class="steps" id="how"><div class="wrap"><h2>How it works</h2><ol>
+<li><h3>Send a photo</h3>Show us the piece and tell us what feels wrong.</li>
+<li><h3>Get fitted</h3>We pin and measure it on you.</li>
+<li><h3>We alter it</h3>We agree the price and date before we cut.</li>
+<li><h3>Try and collect</h3>Try it on and check the fit before you take it home.</li></ol></div></section>
+<section class="wrap" id="work"><h2>Recent work</h2><div class="work">
+<figure><img src="img/1603.webp" width="750" height="1000" alt="Gold beaded gown with sheer long sleeves" loading="lazy"><figcaption>Gold beaded gown with sheer sleeves</figcaption></figure>
+<figure><img src="img/1596.webp" width="446" height="1000" alt="Crystal-studded gown with beaded straps, front view" loading="lazy"><figcaption>Crystal gown, front</figcaption></figure>
+<figure><img src="img/1598.webp" width="496" height="1000" alt="Crystal-studded gown with beaded straps, side view" loading="lazy"><figcaption>Crystal gown, side</figcaption></figure>
+<figure><img src="img/1744.webp" width="750" height="1000" alt="Blue lace gown with beaded flowers, front view" loading="lazy"><figcaption>Blue lace gown, front</figcaption></figure>
+<figure><img src="img/1743.webp" width="472" height="1000" alt="Blue lace gown with beaded flowers, three-quarter view" loading="lazy"><figcaption>Blue lace gown, side</figcaption></figure>
+</div></section>
+<div class="tape" aria-hidden="true"></div>
+<div class="grid-paper"><section class="wrap two" id="book">
+<div><h2>Book a fitting</h2><p>Fill in the ticket to prepare your message, then send it by email or Instagram. We are based in Qatar.</p>
+<p>Phone <a class="sel" href="tel:+97477567409">+974 7756 7409</a></p>
+<p>Email <span class="sel">ruqoyaht@gmail.com</span></p><p><a href="https://instagram.com/rukki_ot" target="_blank" rel="noopener">Instagram @rukki_ot</a></p></div>
+<form class="ticket" id="form">
+<label>Your name<input id="name" required autocomplete="name"></label>
+<label>Garment<select id="item"><option>Dress or gown</option><option>Trousers or skirt</option><option>Shirt, top or jacket</option><option>Something else</option></select></label>
+<label>What needs doing?<textarea id="job" rows="3" required></textarea></label>
+<label>Your area in Qatar<input id="area"></label>
+<button class="btn" type="submit">Prepare my message</button>
+<div id="out" hidden><pre id="text"></pre><div class="row"><button class="btn" type="button" id="copy">Copy message</button><a class="btn line" id="mail">Open in email app</a></div><p id="status" role="status"></p></div>
+</form></section></div>
+</main>
+<footer><div class="wrap">Rukki_ot Alte Lab, Qatar. <a href="tel:+97477567409">+974 7756 7409</a></div></footer>
+<script>
+document.querySelectorAll('.tape').forEach(t=>{for(let n=1;n<=60;n++){const i=document.createElement('i');i.textContent=n;t.append(i)}});
+const $=id=>document.getElementById(id);
+$('form').onsubmit=e=>{e.preventDefault();
+const t=`Hello Rukki_ot Alte Lab,\n\nMy name is ${$('name').value}.\nGarment: ${$('item').value}\nWork needed: ${$('job').value}\nArea: ${$('area').value||'not given'}`;
+$('text').textContent=t;$('out').hidden=false;$('status').textContent='Your message is ready. It has not been sent yet.';
+$('mail').href='mailto:ruqoyaht@gmail.com?subject=Fitting%20request&body='+encodeURIComponent(t)};
+$('copy').onclick=()=>navigator.clipboard.writeText($('text').textContent).then(()=>$('status').textContent='Message copied.').catch(()=>{getSelection().selectAllChildren($('text'));$('status').textContent='Copy the selected message.'});
+</script>
+</body>
+</html>
